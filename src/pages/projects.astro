@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const projects = [
+  {
+    title: 'Aether Nexus - 分散型データ可視化ダッシュボード',
+    description: 'リアルタイムで大規模ネットワークのトラフィックを3Dグラフで可視化するWebアプリケーション。フロントエンドにAstroとThree.jsを使用し、大量のデータをスムーズにレンダリングします。',
+    tags: ['Astro', 'Three.js', 'WebSockets', 'Tailwind'],
+    link: '#',
+    category: 'Web App'
+  },
+  {
+    title: 'Neon UI - コンポーネントデザインシステム',
+    description: 'Framer MotionとTailwind CSSを採用した、ネオンスタイルで近未来感のあるUIコンポーネントライブラリ。モダンなダークモードに完全に調和し、インタラクションを高めます。',
+    tags: ['React', 'Tailwind', 'FramerMotion', 'Figma'],
+    link: '#',
+    category: 'Design'
+  },
+  {
+    title: 'Synapse CMS - ヘッドレスコンテンツ管理システム',
+    description: 'GraphQLベースのAPIファーストな超高速オープンソースCMS。Markdownやブロックエディタを標準装備し、開発者が自由にスキーマを設計できます。',
+    tags: ['GraphQL', 'Go', 'React', 'MongoDB'],
+    link: '#',
+    category: 'Web App'
+  },
+  {
+    title: 'Aura Icon Set - 開発者向けSVGアイコンパック',
+    description: 'ミニマルで幾何学的なデザインが特徴の、Webサイト・アプリ開発に特化した150種類以上の高品質ベクターアイコンセット。ダークモードでも高い視認性を誇ります。',
+    tags: ['SVG', 'Figma', 'OpenSource'],
+    link: '#',
+    category: 'Design'
+  },
+  {
+    title: 'Veloce CLI - 超高速フロントエンドスキャフォールディング',
+    description: 'Rustで書かれた、数秒でさまざまなフロントエンド環境（Vite, Astro, Svelteなど）を初期化・ビルド最適化設定込みで生成するコマンドラインツール。',
+    tags: ['Rust', 'CLI', 'WebAssembly'],
+    link: '#',
+    category: 'Open Source'
+  },
+  {
+    title: 'Chronos - カレンダー＆タスク管理ウィジェット',
+    description: 'Webアプリケーションに埋め込み可能な、ドラッグ＆ドロップ対応の軽量カレンダーUI。高度なカスタマイズ性とレスポンシブデザインを両立。',
+    tags: ['VanillaJS', 'Tailwind', 'WebComponents'],
+    link: '#',
+    category: 'Web App'
+  }
+];
+---
+
+<Layout title="Projects | NARATIVE" description="NARATIVEの制作実績・プロジェクト一覧。Web App、デザイン、オープンソースツールの開発など。">
+  <div class="py-10">
+    <div class="max-w-2xl mb-12">
+      <h1 class="text-4xl md:text-5xl font-extrabold font-outfit text-slate-800 dark:text-white mb-4">
+        Projects
+      </h1>
+      <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+        これまでに企画・設計・開発した主要なプロジェクトの一覧です。アイデアからプロダクションビルドまで、ビジュアルとエンジニアリングをハイレベルで融合させています。
+      </p>
+    </div>
+
+    <!-- Category Filter Bar (Visual Mock) -->
+    <div class="flex flex-wrap gap-2 mb-10 pb-4 border-b border-slate-200/50 dark:border-slate-800/50">
+      <button class="px-4 py-2 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-semibold text-sm transition-all shadow-sm">
+        すべて
+      </button>
+      <button class="px-4 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 font-semibold text-sm hover:border-accentCyan/50 transition-all">
+        Web App
+      </button>
+      <button class="px-4 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 font-semibold text-sm hover:border-accentCyan/50 transition-all">
+        Design
+      </button>
+      <button class="px-4 py-2 rounded-lg bg-white text-slate-600 border border-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 font-semibold text-sm hover:border-accentCyan/50 transition-all">
+        Open Source
+      </button>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {projects.map((project) => (
+        <ProjectCard {...project} />
+      ))}
+    </div>
+  </div>
+</Layout>

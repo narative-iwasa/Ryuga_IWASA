@@ -1,0 +1,71 @@
+---
+---
+<button
+  id="theme-toggle"
+  aria-label="Toggle Dark Mode"
+  class="relative p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-accentCyan"
+>
+  <!-- Sun Icon -->
+  <svg
+    id="theme-toggle-light-icon"
+    class="hidden w-5 h-5 transition-transform duration-500 rotate-90 dark:rotate-0"
+    fill="currentColor"
+    viewBox="0 0 20 20"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 2.293a1 1 0 011.414 0l.707.707a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 010-1.414zm4 5.707a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM14.707 14.707a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.293 14.707a1 1 0 011.414-1.414l.707.707a1 1 0 01-1.414 1.414l-.707-.707zm-4-4.707a1 1 0 011-1h1a1 1 0 110 2H2a1 1 0 01-1-1zm4.293-5.707a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM10 5a5 5 0 100 10 5 5 0 000-10z"
+    ></path>
+  </svg>
+  
+  <!-- Moon Icon -->
+  <svg
+    id="theme-toggle-dark-icon"
+    class="hidden w-5 h-5 transition-transform duration-500 -rotate-90 dark:rotate-0"
+    fill="currentColor"
+    viewBox="0 0 20 20"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"
+    ></path>
+  </svg>
+</button>
+
+<script>
+  function setupThemeToggle() {
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const lightIcon = document.getElementById('theme-toggle-light-icon');
+    const darkIcon = document.getElementById('theme-toggle-dark-icon');
+
+    if (!themeToggleBtn || !lightIcon || !darkIcon) return;
+
+    // 現在の状態に応じてアイコンを表示
+    if (document.documentElement.classList.contains('dark')) {
+      lightIcon.classList.remove('hidden');
+      darkIcon.classList.add('hidden');
+    } else {
+      lightIcon.classList.add('hidden');
+      darkIcon.classList.remove('hidden');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      // テーマ切り替え
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+
+      // アイコン表示の切り替え
+      if (isDark) {
+        lightIcon.classList.remove('hidden');
+        darkIcon.classList.add('hidden');
+      } else {
+        lightIcon.classList.add('hidden');
+        darkIcon.classList.remove('hidden');
+      }
+    });
+  }
+
+  // 初回読み込み時とView Transitions遷移後の両方で実行
+  setupThemeToggle();
+  document.addEventListener('astro:page-load', setupThemeToggle);
+</script>

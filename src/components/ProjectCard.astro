@@ -1,0 +1,58 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  tags: string[];
+  link: string;
+  category: string;
+}
+
+const { title, description, tags, link, category } = Astro.props;
+---
+
+<div class="group relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(0,240,255,0.15)] hover:border-accentCyan/30 flex flex-col justify-between h-full">
+  <!-- Top Decorative Gradient -->
+  <div class="h-2 w-full bg-gradient-to-r from-cyan-500 to-indigo-600"></div>
+  
+  <div class="p-6 flex-grow flex flex-col justify-between">
+    <div>
+      <span class="text-xs font-semibold tracking-wider uppercase text-accentCyan dark:text-cyan-400 font-outfit mb-2 block">
+        {category}
+      </span>
+      <h3 class="text-xl font-bold mb-3 text-slate-800 dark:text-white group-hover:text-accentCyan transition-colors duration-300">
+        {title}
+      </h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-6 line-clamp-3 leading-relaxed">
+        {description}
+      </p>
+    </div>
+
+    <div>
+      <!-- Tags -->
+      <div class="flex flex-wrap gap-2 mb-6">
+        {tags.map((tag) => (
+          <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">
+            #{tag}
+          </span>
+        ))}
+      </div>
+
+      <!-- Link Button -->
+      <a
+        href={link}
+        class="inline-flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-white group-hover:text-accentCyan dark:group-hover:text-accentCyan transition-colors duration-300"
+      >
+        詳しく見る
+        <svg
+          class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>
