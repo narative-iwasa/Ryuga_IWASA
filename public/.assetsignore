@@ -1,2 +1,2 @@
-# Cloudflare Pages assetsignore
-# Ignore specific assets during deployment
+_worker.js
+_routes.json
